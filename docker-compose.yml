@@ -7,3 +7,29 @@ services:
      INPUT_TEST_MODE: "game"
      INPUT_MAPGEN: "singlenode"
      INPUT_MTT_FILTER: "super_sam"
+
+  luanti:
+    image: ghcr.io/luanti-org/luanti:latest
+    # run as the host user so mapsync can write the map back into the game folder
+    user: "${UID:-1000}:${GID:-1000}"
+    ports:
+     - "30000:30000/udp"
+    volumes:
+     - "./:/games/super_sam"
+     - "./.world:/world"
+    environment:
+     LUANTI_GAME_PATH: "/games"
+     HOME: "/world"
+    configs:
+     - source: luanti_conf
+       target: /etc/minetest/minetest.conf
+    command: ["--config", "/etc/minetest/minetest.conf", "--gameid", "super_sam", "--world", "/world"]
+
+configs:
+  luanti_conf:
+    content: |
+      super_sam_editor_mode = true
+      mg_name = singlenode
+      time_speed = 0
+      default_privs = interact, shout, super_sam_builder, mapsync, fly, fast, noclip, debug, give, teleport, settime
+      creative_mode = true
