@@ -31,3 +31,6 @@
 [submodule "mods/omnidriver"]
 	path = mods/omnidriver
 	url = https://github.com/OgelGames/omnidriver
+[submodule "mtui_mod"]
+	path = mtui_mod
+	url = https://github.com/luanti-golang/mtui_mod.git
