@@ -18,3 +18,7 @@ super_sam.register_on_item_pickup("super_sam:coin", function(player)
 	super_sam.add_coins(playername, 1)
 	super_sam.sound_play_coin(player)
 end)
+
+minetest.register_on_leaveplayer(function(player)
+	coins[player:get_player_name()] = nil
+end)

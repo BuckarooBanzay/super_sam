@@ -6,7 +6,9 @@ super_sam = {
 	player_offset = {x=0, y=0.5, z=0},
 	zero_pos = {x=0, y=0, z=0},
 	spawn_pos = { x=0, y=5.5, z=2004 },
-	spawn_look_direction = math.pi
+	spawn_look_direction = math.pi,
+	-- physics override without any active effect
+	base_physics = { speed = 1.8, jump = 1, gravity = 1 }
 }
 
 local MP = minetest.get_modpath(minetest.get_current_modname())

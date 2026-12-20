@@ -47,6 +47,7 @@ local function finish_level(player, beacon_pos)
 	local meta = minetest.get_meta(beacon_pos)
 	local highscore_name = meta:get_string("highscore_name")
 	super_sam_level.finalize_level(player, highscore_name)
+	super_sam.clear_player_effects(player)
 	execute_teleport(player, beacon_pos)
 end
 

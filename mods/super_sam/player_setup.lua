@@ -8,9 +8,7 @@ minetest.register_on_joinplayer(function(player, last_login)
 		hp_max = super_sam.max_hp
 	})
 	-- speed setting
-	player:set_physics_override({
-		speed = 1.8
-	})
+	player:set_physics_override(super_sam.base_physics)
 
 	if not last_login then
 		-- show intro

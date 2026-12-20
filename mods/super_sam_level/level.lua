@@ -101,8 +101,11 @@ function super_sam_level.abort_level(player)
 	minetest.log("action", "[super_sam] aborting level for player '" .. playername .. "'")
 	super_sam.emit_event(super_sam.EVENT_PLAYER_ABORTED, player)
 
+	-- discard everything collected in this run, a partial run must not count towards the highscore
 	super_sam.set_coins(playername, 0)
+	super_sam.set_score(playername, 0)
 	super_sam.set_time(playername, nil)
+	super_sam.clear_player_effects(player)
 
 	current_levels[playername] = nil
 
@@ -140,6 +143,7 @@ function super_sam_level.reset_level(player)
 
 	-- clear level data
 	super_sam.set_coins(playername, 0)
+	super_sam.clear_player_effects(player)
 	current_levels[playername] = nil
 
 	-- start level again

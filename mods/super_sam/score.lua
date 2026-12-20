@@ -22,6 +22,10 @@ local function format_thousand(v)
 		.. string.gsub(string.sub(s, pos+1), "(...)", "'%1")
 end
 
+minetest.register_on_leaveplayer(function(player)
+	scores[player:get_player_name()] = nil
+end)
+
 function super_sam.format_score(score)
 	return "$ " .. format_thousand(score)
 end
