@@ -96,7 +96,7 @@ minetest.register_node(":super_sam:projectile_spawner", {
 		local zvel = tonumber(meta:get_string("zvel")) or 0
 
 		local itemdef = minetest.registered_items[item_name]
-		if itemdef.liquid_alternative_flowing then
+		if itemdef and itemdef.liquid_alternative_flowing then
 			-- use tiles from liquid alternative node
 			itemdef = minetest.registered_items[itemdef.liquid_alternative_flowing]
 		end

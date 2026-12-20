@@ -16,8 +16,8 @@ minetest.register_on_player_hpchange(function(player, hp_change)
 	if hp_change == (-20 + super_sam.max_hp) then
 		-- special case: initial join and set_hp call for default hp, ignore
 		return
-	elseif hp_change < 0 then
-		-- damage sound
+	elseif hp_change < 0 and player:get_hp() + hp_change > 0 then
+		-- damage sound, only for non-fatal damage (fatal damage plays it in on_dieplayer)
 		super_sam.sound_play_gameover(player)
 	end
 end)
