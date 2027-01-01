@@ -11,6 +11,6 @@ jobs:
     - uses: buckaroobanzay/mtt@main
       with:
         test_mode: game
-        mtt_filter: super_sam
+        mtt_filter: super_sam_map
         additional_config: |
           mg_name = singlenode

@@ -42,7 +42,3 @@ dofile(MP .. "/jump.lua")
 -- nodes, items, etc
 dofile(MP .. "/items.lua")
 dofile(MP .. "/tools.lua")
-
-if minetest.get_modpath("mtt") then
-	dofile(MP .. "/mtt.lua")
-end

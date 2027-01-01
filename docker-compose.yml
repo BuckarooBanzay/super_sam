@@ -6,7 +6,7 @@ services:
     environment:
      INPUT_TEST_MODE: "game"
      INPUT_MAPGEN: "singlenode"
-     INPUT_MTT_FILTER: "super_sam"
+     INPUT_MTT_FILTER: "super_sam_map"
 
   luanti:
     image: ghcr.io/luanti-org/luanti:latest

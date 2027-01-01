@@ -14,3 +14,7 @@ mapsync.register_data_backend({
 function travelnet.allow_travel(player_name)
     return minetest.check_player_privs(player_name, "super_sam_builder")
 end
+
+if minetest.get_modpath("mtt") and mtt.enabled then
+    dofile(MP .. "/mtt.lua")
+end
