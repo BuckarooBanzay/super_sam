@@ -34,7 +34,7 @@ controls.register_on_press(function(player, control_name)
 	}))
 end)
 
-minetest.register_entity("super_sam:sam_shoot_projectile", {
+minetest.register_entity(":super_sam:sam_shoot_projectile", {
 	initial_properties = {},
 	static_save = false,
 	on_activate = function(self, staticdata)

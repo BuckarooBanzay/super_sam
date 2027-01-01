@@ -38,7 +38,6 @@ dofile(MP .. "/health.lua")
 dofile(MP .. "/effects.lua")
 dofile(MP .. "/mode.lua")
 dofile(MP .. "/jump.lua")
-dofile(MP .. "/shoot.lua")
 
 -- nodes, items, etc
 dofile(MP .. "/items.lua")

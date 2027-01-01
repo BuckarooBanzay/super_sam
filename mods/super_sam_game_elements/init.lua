@@ -7,3 +7,6 @@ dofile(MP .. "/itemspawner.lua")
 dofile(MP .. "/platformspawner.lua")
 dofile(MP .. "/projectilespawner.lua")
 dofile(MP .. "/box.lua")
+
+-- player actions
+dofile(MP .. "/shoot.lua")

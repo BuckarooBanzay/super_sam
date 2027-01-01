@@ -13,5 +13,5 @@ read_globals = {
 	"VoxelArea", "AreaStore",
 
 	-- mods
-	"super_sam", "mapsync"
+	"super_sam", "mapsync", "controls"
 }
