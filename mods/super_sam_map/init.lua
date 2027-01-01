@@ -1,7 +1,6 @@
 local MP = minetest.get_modpath("super_sam_map")
 
 mapsync.register_backend("default", {
-    type = "patch",
     path = MP .. "/map"
 })
 
