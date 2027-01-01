@@ -19,5 +19,5 @@ read_globals = {
 
 	-- mods
 	"player_api", "worldedit",
-	"mtt", "controls", "unified_inventory"
+	"controls", "unified_inventory"
 }
