@@ -26,9 +26,10 @@ Super Sam is a jump-and-run game. Builds are levels to play through or lounge sc
 - Contain liquids on all sides and below, or they flow into the void.
 
 ## Game elements
-- item_spawner, platform_spawner: place with place_item, never with set_node or bulk tools (they would
-  stay without a menu). They copy the settings and item of the player's last saved spawner of that type.
-- projectile_spawner: set_node works.
+- item_spawner: place with place_item, never with set_node or bulk tools (it would stay without a menu).
+- platform_spawner, projectile_spawner: set_node works.
+- item_spawner and platform_spawner placed with place_item copy the settings and item of the player's last
+  saved spawner of that type.
 - Set spawner offsets, speed, size and interval with configure_device, always including the field
   save="". You cannot insert the item: ask the player to put it in the slot.
 - Item spawners show their item 2 nodes above by default. Collected items return after about 30 s.
