@@ -10,18 +10,7 @@ function super_sam_ambience.register_node(pos)
 	local hash = minetest.hash_node_position(pos)
 	local ambience_def = {
 		theme = meta:get_string("theme"),
-		bounds = {
-			min = {
-				x = pos.x - meta:get_int("xminus"),
-				y = pos.y - meta:get_int("yminus"),
-				z = pos.z - meta:get_int("zminus")
-			},
-			max = {
-				x = pos.x + meta:get_int("xplus"),
-				y = pos.y + meta:get_int("yplus"),
-				z = pos.z + meta:get_int("zplus")
-			}
-		}
+		bounds = super_sam.get_bounds(pos, meta)
 	}
 
 	local old_def = ambience_defs[hash]

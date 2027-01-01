@@ -1,56 +1,28 @@
-local FORMNAME = "box_formspec"
 
-local has_mapsync = minetest.get_modpath("mapsync")
+local show_formspec = super_sam.register_node_formspec("box_formspec", {
+	get_formspec = function(pos, meta)
+		return [[
+			size[8,7;]
 
-local function show_formspec(pos, playername)
-    if not minetest.check_player_privs(playername, "super_sam_builder") then
-		return
+			field[0.2,0.5;2,1;maxvel;Max Velocity;]] .. meta:get_string("maxvel") .. [[]
+			field[2.2,0.5;2,1;minvel;Min Velocity;]] .. meta:get_string("minvel") .. [[]
+			field[4.2,0.5;2,1;regenerate;Regenerate;]] .. meta:get_string("regenerate") .. [[]
+			button_exit[6,0.2;2,1;save;Save]
+
+			list[nodemeta:]] .. pos.x .. "," .. pos.y .. "," .. pos.z .. [[;main;0,1.2;8,1;]
+
+			list[current_player;main;0,2.5;8,4;]
+			listring[]
+		]]
+	end,
+	on_receive_fields = function(_, meta, fields)
+		if fields.save then
+			meta:set_string("maxvel", fields.maxvel)
+			meta:set_string("minvel", fields.minvel)
+			meta:set_string("regenerate", fields.regenerate)
+		end
 	end
-
-	local meta = minetest.get_meta(pos)
-
-	local formspec = [[
-		size[8,7;]
-
-		field[0.2,0.5;2,1;maxvel;Max Velocity;]] .. meta:get_string("maxvel") .. [[]
-		field[2.2,0.5;2,1;minvel;Min Velocity;]] .. meta:get_string("minvel") .. [[]
-		field[4.2,0.5;2,1;regenerate;Regenerate;]] .. meta:get_string("regenerate") .. [[]
-		button_exit[6,0.2;2,1;save;Save]
-
-		list[nodemeta:]] .. pos.x .. "," .. pos.y .. "," .. pos.z .. [[;main;0,1.2;8,1;]
-
-        list[current_player;main;0,2.5;8,4;]
-		listring[]
-	]]
-
-    minetest.show_formspec(playername, FORMNAME .. ";" .. minetest.pos_to_string(pos), formspec)
-end
-
-minetest.register_on_player_receive_fields(function(player, formname, fields)
-	local parts = formname:split(";")
-	local name = parts[1]
-	if name ~= FORMNAME then
-		return
-	end
-
-	local pos = minetest.string_to_pos(parts[2])
-	local meta = minetest.get_meta(pos)
-	local playername = player:get_player_name()
-
-	if not minetest.check_player_privs(playername, "super_sam_builder") then
-		return
-	end
-
-	if fields.save then
-		meta:set_string("maxvel", fields.maxvel)
-		meta:set_string("minvel", fields.minvel)
-		meta:set_string("regenerate", fields.regenerate)
-	end
-
-	if has_mapsync then
-		mapsync.mark_changed(pos, pos)
-	end
-end)
+})
 
 minetest.register_node(":super_sam:box", {
 	description = "Box",

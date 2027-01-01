@@ -11,14 +11,7 @@ minetest.register_node("super_sam_ambience:sound_beacon", {
 	on_construct = function(pos)
 		local meta = minetest.get_meta(pos)
 
-		-- position offsets
-		meta:set_int("xplus", 0)
-		meta:set_int("yplus", 0)
-		meta:set_int("zplus", 0)
-		meta:set_int("xminus", 0)
-		meta:set_int("yminus", 0)
-		meta:set_int("zminus", 0)
-
+		super_sam.init_bounds(meta)
 		meta:set_string("theme", "none")
 
 		super_sam_ambience.register_node(pos)

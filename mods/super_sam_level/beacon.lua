@@ -13,13 +13,7 @@ minetest.register_node(":super_sam:level_beacon", {
 	on_construct = function(pos)
 		local meta = minetest.get_meta(pos)
 
-		-- position offsets
-		meta:set_int("xplus", 0)
-		meta:set_int("yplus", 0)
-		meta:set_int("zplus", 0)
-		meta:set_int("xminus", 0)
-		meta:set_int("yminus", 0)
-		meta:set_int("zminus", 0)
+		super_sam.init_bounds(meta)
 
 		meta:set_int("time", 120)
 		meta:set_string("name", "My level")
@@ -38,18 +32,7 @@ local function create_level_def(beacon_pos)
 		name = meta:get_string("name"),
 		start = beacon_pos,
 		lookdir = meta:get_string("lookdir"),
-		bounds = {
-			min = {
-				x = beacon_pos.x - meta:get_int("xminus"),
-				y = beacon_pos.y - meta:get_int("yminus"),
-				z = beacon_pos.z - meta:get_int("zminus")
-			},
-			max = {
-				x = beacon_pos.x + meta:get_int("xplus"),
-				y = beacon_pos.y + meta:get_int("yplus"),
-				z = beacon_pos.z + meta:get_int("zplus")
-			}
-		}
+		bounds = super_sam.get_bounds(beacon_pos, meta)
 	}
 end
 

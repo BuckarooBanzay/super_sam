@@ -18,6 +18,6 @@ read_globals = {
 	"VoxelArea", "AreaStore",
 
 	-- mods
-	"player_api", "worldedit",
+	"player_api", "worldedit", "mapsync",
 	"controls", "unified_inventory"
 }

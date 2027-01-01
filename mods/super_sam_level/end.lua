@@ -26,16 +26,14 @@ minetest.register_node(":super_sam:level_end_beacon", {
 	groups = { cracky = 1 },
 	on_punch = function(pos, _, player)
 		local control = player:get_player_control()
-		local is_builder = minetest.check_player_privs(player:get_player_name(), "super_sam_builder")
+		local is_builder = super_sam.is_builder(player)
 		if not control.sneak and is_builder then
 			-- only teleport if sneak _not_ pressed and in builder/edit mode
 			execute_teleport(player, pos)
 		end
 	end,
 	on_rightclick = function(pos, _, player)
-		if minetest.check_player_privs(player:get_player_name(), "super_sam_builder") then
-			super_sam_level.show_level_end_formspec(pos, player:get_player_name())
-		end
+		super_sam_level.show_level_end_formspec(pos, player:get_player_name())
 	end
 })
 
