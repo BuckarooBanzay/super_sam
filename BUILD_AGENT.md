@@ -3,9 +3,6 @@ Super Sam is a jump-and-run game. Builds are levels to play through or lounge sc
 ## World
 - The map is empty (singlenode): no terrain, biomes or trees. Levels float in the void, so skip terrain
   checks and foundations. Build trees from super_sam:tree and super_sam:leaves.
-- Approximate existing areas (x near 0): level s01 z=0, s02 z=1000, s03 z=4000, s04 z=5000, s05 z=6000,
-  s06 z=7000, s07 z=8000, lounge/spawn z=1940-2004, sandbox z=3034. Try things out in the sandbox. Never
-  change a level or the lounge unless asked.
 - In play mode, falling below y=-100 teleports the player back. Keep levels well above that.
 
 ## Materials (prefix super_sam:)
