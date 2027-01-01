@@ -13,5 +13,5 @@ read_globals = {
 	"VoxelArea", "AreaStore",
 
 	-- mods
-	"super_sam", "super_sam_highscore", "super_sam_level"
+	"super_sam", "super_sam_level"
 }

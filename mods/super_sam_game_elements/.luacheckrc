@@ -1,10 +1,5 @@
 globals = {
-	"minetest", "super_sam_game_elements",
-	["worldedit"] = {
-		fields = {
-			"pos1", "pos2"
-		}
-	}
+	"minetest", "super_sam_game_elements"
 }
 
 read_globals = {
@@ -18,6 +13,5 @@ read_globals = {
 	"VoxelArea", "AreaStore",
 
 	-- mods
-	"player_api", "worldedit",
-	"super_sam", "mtt", "mapsync"
+	"super_sam", "mapsync"
 }
