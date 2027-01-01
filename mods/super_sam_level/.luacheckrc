@@ -1,10 +1,5 @@
 globals = {
-	"super_sam_level",
-	["worldedit"] = {
-		fields = {
-			"pos1", "pos2"
-		}
-	}
+	"super_sam_level"
 }
 
 read_globals = {
@@ -20,5 +15,5 @@ read_globals = {
 	"VoxelArea", "AreaStore",
 
 	-- deps
-	"super_sam_highscore", "super_sam_skybox", "worldedit", "mapsync"
+	"super_sam_highscore", "super_sam_skybox"
 }

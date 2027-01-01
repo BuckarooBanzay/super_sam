@@ -1,6 +1,6 @@
 
 local function can_start_level(player, beacon_pos)
-	if minetest.check_player_privs(player, {super_sam_builder = true}) then
+	if super_sam.is_builder(player) then
 		-- builder can always start a level
 		return true
 	end
@@ -132,7 +132,7 @@ minetest.register_node(":super_sam:level_start_beacon", {
 	},
 	groups = { cracky = 1 },
 	on_rightclick = function(pos, _, player)
-		if minetest.check_player_privs(player:get_player_name(), "super_sam_builder") then
+		if super_sam.is_builder(player) then
 			super_sam_level.show_level_start_formspec(pos, player:get_player_name())
 		else
 			execute_teleport(player, pos)
