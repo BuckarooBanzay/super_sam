@@ -3,7 +3,7 @@
 local events = {}
 
 -- player state
-super_sam.EVENT_MODE_CHANGE = "mode_change" -- player, edit|play
+super_sam.EVENT_MODE_CHANGE = "mode_change" -- player, "edit" (not emitted for play mode)
 super_sam.EVENT_TIMEOUT = "timeout" -- player
 
 -- level events
