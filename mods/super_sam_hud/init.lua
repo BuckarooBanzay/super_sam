@@ -15,18 +15,6 @@ local hud_powerup_center_position = { x = 0.5, y = 0.1 }
 
 local position_offscreen = { x = -1, y = -1 }
 
-local function restrict_player_hud(player)
-	player:hud_set_flags({
-		crosshair = true,
-		hotbar = false,
-		healthbar = false,
-		wielditem = false,
-		breathbar = false,
-		minimap = false,
-		minimap_radar = false
-	})
-end
-
 local function create_offscreen_hud_text(player, offset)
 	return player:hud_add({
 		hud_elem_type = "text",
@@ -240,10 +228,5 @@ minetest.after(0.1, update_hud)
 -- setup hud on join
 minetest.register_on_joinplayer(function(player)
 	setup_hud(player)
-
-	if not minetest.check_player_privs(player, "super_sam_builder") then
-		restrict_player_hud(player)
-	end
-
 	super_sam_hud.update_player_hud(player)
 end)
